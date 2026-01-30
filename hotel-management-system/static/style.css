@@ -1,0 +1,88 @@
+/* Additional custom styles for Hotel Management System */
+
+/* Smooth transitions */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Loading indicator */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Success animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-message {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .nav-buttons,
+    .back-btn,
+    .btn,
+    header .subtitle {
+        display: none !important;
+    }
+
+    .content-section {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+
+    .bill-summary {
+        border: 2px solid #000;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .item-row-header {
+        flex-direction: column;
+    }
+
+    .item-row-header select,
+    .item-row-header input {
+        width: 100%;
+    }
+}
+
+/* Focus states for accessibility */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Hover effects */
+.menu-table tbody tr:hover {
+    transform: scale(1.01);
+    transition: transform 0.2s ease;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
